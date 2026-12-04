@@ -22,15 +22,25 @@ Todo se responde y se escribe en español, claro y sin tecnicismos.
 ## 2. Reglas de Joel (no negociables)
 
 1. **Solo se entrega la versión CON audio.** Nunca la muda.
-2. **Logo original y PLANO** (`teco-logo.png`), nunca redibujado, deformado ni en 3D. Va en el cierre.
+2. **Logo original y PLANO** (`teco-logo.png`), nunca redibujado, deformado ni en 3D. Va en el cierre; sobre fondos azules o fotos, dentro de una **placa blanca redondeada**.
 3. **Espacios reales:** las personas se ponen SOBRE las fotos reales vacías de T-ECO; no se inventan espacios. Codex > Gemini (Gemini inventó lugares).
 4. **Cada reel lleva imágenes nuevas** y animaciones nuevas; no repetir las de reels anteriores.
 5. **El programa dura 6 meses.** Áreas del sílabo: IA, Programación, Diseño gráfico, Modelado 3D; al final Scrum + Game Jam (Unity).
 6. **No tomar control de su pantalla.** Todo por terminal (`Control your Mac` → osascript). Codex por CLI, nunca la app.
 7. Tras entregar, darle el **tag/caption de Instagram** si lo pide (texto + hashtags: #TECOAcademy #TECOGroup #Tecnología #Programación #InteligenciaArtificial #RepúblicaDominicana …).
 8. Cuando pide revisar contra un original, ser brutalmente honesto: medir, no opinar.
+9. **Nada que se vea hecho con IA:** prohibidos los renders brillantes/neón generados, degradados, círculos difusos, viñetas, fotos de banco, ventanas de código genéricas, pantallas con texto legible y logos de otras marcas. Codex solo para añadir personas u objetos SOBRE fotos reales; los objetos 3D se hacen con 3D real por código (ruta F).
+10. **Cierre oficial:** «¿Quieres construir? Únete a T-ECO.» + t-ecogroup.net. Mensaje central: «Aquí se viene a construir».
+11. **Cifras y testimonios:** no inventar. Las fuentes no coinciden (502+ / 70 %, 65 %, +423 / 48 %): confirmar la oficial antes de usar una.
+12. **Fotos prohibidas:** la estudiante menor de edad (suéter gris, de perfil: _DSC3096, _DSC3099, _DSC3102) nunca aparece; tampoco las carpetas "bootcamp 2026" ni "sheets de teco" del Drive.
+13. **Audio de terceros** (voz o canción de otro creador): avisar del riesgo de derechos y sugerir crédito o permiso. Música libre de la casa: «Familiar Roads» de Tanner Helland (CC BY 4.0, poner "Música: Tanner Helland"); volumen final ≈ −16 LUFS.
 
 ## 3. Marca
+
+Línea gráfica completa en `references/linea-grafica-teco-v2.md` (modos A Diagonal T, B Recorte, C Retícula) y contexto de reels anteriores, catálogo de fotos y errores técnicos en `references/reels-teco-contexto.md`. Leerlos antes de diseñar.
+
+- Línea gráfica v2: navy #082567, azul #163F9B, naranja #F8A51B (encima texto navy, nunca blanco), celeste #43B0E1, lima #8FCC44, resaltador #CDF162, gris claro #EEF1F5. Titulares en Poppins 800 / Teco Constructa (máx. 6 palabras), párrafos Montserrat, etiquetas JetBrains Mono. Franjas celeste/lima inclinadas 12° como las T del logo; sombras duras, colores planos.
+- Subtítulos de narración: tiras de papel blanco con texto navy (modo B), siempre en la misma altura (~1240 px).
 
 - Colores: navy `#082567`, azul `#2383D0`, cian `#4FC3F0`, verde `#6CC24A`/`#52B84F`, amarillo `#FFD12A`, naranja `#F8A51B` (`#A35C00` texto sobre claro), crema `#F6F3EC`.
 - Fuentes (fontsource, woff2 → convertir a ttf con fontTools si se usa PIL): Sora 600/700, Montserrat, JetBrains Mono, Press Start 2P (arcade), Libre Baskerville 700 (subtítulos serif).
@@ -46,6 +56,7 @@ Todo se responde y se escribe en español, claro y sin tecnicismos.
 | Personas/objetos en los espacios reales, pantallas, laptops | **C. Foto real + Codex + composición** |
 | Historia dibujada a mano (estilo TikTok de autor) | **D. Animación limitada** |
 | "¿Cómo está hecho este video? ¿Es IA?" | **E. Análisis de referencia** |
+| Modelos 3D, objetos que se construyen, explicaciones con un objeto | **F. 3D animado por código (Three.js)** |
 
 Se combinan: p. ej. C para las imágenes + A para títulos y cierre.
 
@@ -119,6 +130,16 @@ do shell script "/bin/zsh -lc 'cd ~/Documents/Claude/Projects/T-ecogrouop/teco-v
 - Sin modelo de visión su veredicto "IA / 3D / código" suele fallar. Confirmar SIEMPRE mirando fotogramas (`ffmpeg -vf "fps=1/2.5,scale=180:-1,tile=11x3"` y cuadros a resolución completa).
 - Medir el ritmo: duración media de plano, % de cuadros idénticos, cortes; comparar el resultado propio con los mismos números.
 - Señales de dibujo a mano: personaje idéntico en muchos planos, manos bien resueltas, animación limitada, encuadres de cómic.
+
+## 11b. Ruta F — 3D animado por código (lecciones del reel «Al volante»)
+
+- Joel pidió «el skill de modelos 3D y no solamente fotos»: cuando el tema es 3D, el video debe tener 3D REAL animado, no imágenes generadas de renders.
+- Un solo objeto protagonista (p. ej. un auto low-poly hecho con `ExtrudeGeometry` de un perfil + cilindros), materiales planos (`MeshLambertMaterial` con `flatShading`), fondo navy liso, sombra de contacto (círculo negro al 35 %), luz cálida de frente y fría de contorno.
+- Mostrar el oficio de modelar: puntos → malla de alambre (`WireframeGeometry`) → sólido → material; vistas en corte (techo oculto, asientos resaltados con color de marca), vista desde arriba con la ruta dibujándose (`TubeGeometry` + `setDrawRange`) e hitos.
+- Cámara que entra o persigue, no que gira sin fin; sacudidas cortas sincronizadas con palabras de la voz (acelerón, frenazo).
+- `render(t)` puro según el tiempo global; exportar solo los tramos 3D con Playwright + swiftshader (≈0.15 s por cuadro) a `d%05d.jpg` y montar en Python junto con las fotos reales, subtítulos y cierre (proyecto de ejemplo: `proyectos/teco-al-volante-3d`).
+- Las fotos con estudiantes en Blender (_DSC3264, 3267, 3268, 3271, 3288, 3290, 3293, 3295) están en el Drive de T-ECO pero pesan ~13 MB: el conector de Drive no baja archivos de más de 10 MB; pedirlas a Joel en tamaño reducido o en la Mac.
+- Transcribir una voz sin modelo de voz: leer con OCR (`rapidocr`) los subtítulos quemados del video original, ~4 s por cuadro; usar 4 fps y guardar el avance en un archivo línea por línea.
 
 ## 12. Herramientas disponibles y límites
 
